@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pharmacy Design System - Teal, Blue & White Theme */
+
+@layer base {
+  :root {
+    /* Modern Pharmacy Palette - Clean & Trustworthy */
+    --background: 0 0% 100%;
+    /* WHITE #FFFFFF */
+    --foreground: 210 20% 15%;
+    /* DARK CHARCOAL #212931 */
+
+    /* Primary - CALM TEAL */
+    --primary: 175 40% 45%;
+    /* TEAL #4E9C95 */
+    --primary-foreground: 0 0% 100%;
+    /* WHITE */
+    --primary-light: 175 40% 55%;
+    --primary-dark: 175 40% 35%;
+
+    /* Secondary - Light Grayish Blue */
+    --secondary: 210 30% 96%;
+    /* LIGHT GRAY-BLUE #F2F5F9 */
+    --secondary-foreground: 210 20% 15%;
+    /* DARK CHARCOAL */
+
+    /* Accent & Muted */
+    --accent: 210 30% 92%;
+    /* LIGHTER GRAY-BLUE #E8ECF2 */
+    --accent-foreground: 210 20% 15%;
+    /* DARK CHARCOAL */
+
+    --muted: 210 30% 96%;
+    /* LIGHT GRAY-BLUE */
+    --muted-foreground: 210 15% 45%;
+    /* MEDIUM GRAY #66707B */
+
+    /* Card & Popover */
+    --card: 0 0% 100%;
+    /* WHITE */
+    --card-foreground: 210 20% 15%;
+    /* DARK CHARCOAL */
+
+    --popover: 0 0% 100%;
+    /* WHITE */
+    --popover-foreground: 210 20% 15%;
+    /* DARK CHARCOAL */
+
+    /* System Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 140 60% 40%;
+    /* SUCCESS GREEN #29A34C */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 30 90% 55%;
+    /* WARM AMBER #F7931E */
+    --warning-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 210 20% 85%;
+    /* LIGHT GRAY #D1D8E0 */
+    --input: 210 20% 92%;
+    /* VERY LIGHT GRAY #E8ECF2 */
+    --ring: 175 40% 45%;
+    /* TEAL */
+
+    --text-white: white;
+    --text-black: black;
+    --text-red: red;
+
+    /* Shadows & Effects (subtler shadows) */
+    --shadow-sm: 0 1px 2px 0 hsl(210 20% 15% / 0.05);
+    --shadow: 0 4px 6px -1px hsl(210 20% 15% / 0.1);
+    --shadow-md: 0 10px 15px -3px hsl(210 20% 15% / 0.1);
+    --shadow-lg: 0 20px 25px -5px hsl(210 20% 15% / 0.1);
+    --shadow-xl: 0 25px 50px -12px hsl(210 20% 15% / 0.25);
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(175 40% 45%), hsl(175 40% 55%));
+    /* TEAL gradient */
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 30% 96%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 30% 98%));
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    /* Animations */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Dark mode theme */
+  .dark {
+    --background: 210 20% 12%;
+    --foreground: 210 20% 95%;
+    --primary: 175 45% 55%;
+    --primary-foreground: 210 20% 12%;
+    --secondary: 210 20% 18%;
+    --secondary-foreground: 210 20% 95%;
+    --card: 210 20% 15%;
+    --card-foreground: 210 20% 95%;
+    --popover: 210 20% 15%;
+    --popover-foreground: 210 20% 95%;
+    --accent: 210 20% 22%;
+    --accent-foreground: 210 20% 95%;
+    --muted: 210 20% 18%;
+    --muted-foreground: 210 15% 65%;
+    --destructive: 0 74% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 20% 25%;
+    --input: 210 20% 22%;
+    --ring: 175 45% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-poppins;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/80 dark:bg-black/50 border border-white/20;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
